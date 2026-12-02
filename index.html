@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Souvenirtale Album</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper: #fffcf8; --paper-2: #f6f1ea; --white: #ffffff; --ink: #1d2321; --muted: #6c6a62;
+  --sea: #23495a; --pine: #43573d; --sunset: #b9602f; --gold: #c7a25a; --danger: #a33a2a;
+  --sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 700; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: 760px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.brand { font: 700 20px var(--sans); letter-spacing: -.04em; text-decoration: none; color: var(--ink); }
+.brand i { font-style: normal; color: var(--sunset); }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; gap: 12px; }
+.muted { color: var(--muted); }
+.card { background: var(--paper-2); border-radius: 20px; padding: 24px; display: grid; gap: 16px; }
+.card.white { background: var(--white); box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.stack { display: grid; gap: 24px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+label small { font-weight: 400; color: var(--muted); }
+input[type=text], textarea { width: 100%; font: 400 16px var(--sans); color: var(--ink); background: var(--white); border: 1.5px solid #e6dfd4; border-radius: 12px; padding: 12px 14px; outline: none; }
+textarea { resize: vertical; min-height: 70px; }
+input:focus, textarea:focus { border-color: var(--sea); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--sans); padding: 13px 20px; border-radius: 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.sea { background: var(--sea); border-color: var(--sea); color: #fff; }
+.btn.small { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+.btn.ghost { border-color: transparent; background: var(--paper-2); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.link-box { display: flex; gap: 8px; align-items: center; background: var(--white); border-radius: 12px; padding: 6px 6px 6px 14px; border: 1.5px solid #e6dfd4; }
+.link-box code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 14px ui-monospace, Menlo, monospace; }
+.pill { display: inline-block; background: var(--white); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--sea); }
+.drop { border: 2px dashed #d9cfc1; border-radius: 18px; padding: 28px; text-align: center; display: grid; gap: 10px; justify-items: center; background: var(--white); cursor: pointer; }
+.drop.over { border-color: var(--sea); background: #eef5f7; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.m { background: var(--white); border-radius: 14px; overflow: hidden; display: grid; }
+.m .thumb { aspect-ratio: 4 / 5; background: var(--paper-2); position: relative; }
+.m .thumb img, .m .thumb video { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.m .thumb .kind { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.m .body { padding: 10px; display: grid; gap: 8px; }
+.m input { font-size: 14px; padding: 8px 10px; }
+.m .tools { display: flex; gap: 6px; }
+.m .tools button { flex: 1; border: 0; background: var(--paper-2); border-radius: 8px; padding: 6px; cursor: pointer; font: 600 13px var(--sans); color: var(--ink); }
+.m .tools button.del { color: var(--danger); }
+.progress { height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--pine); transition: width .2s; }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.tabs { display: flex; gap: 6px; background: var(--white); padding: 4px; border-radius: 12px; justify-self: start; }
+.tabs button { border: 0; background: none; font: 600 14px var(--sans); padding: 8px 14px; border-radius: 9px; cursor: pointer; color: var(--muted); }
+.tabs button.on { background: var(--ink); color: var(--paper); }
+.toast { position: fixed; z-index: 99; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translate(-50%, 16px); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.err { color: var(--danger); font-size: 14px; }
+.albums { display: grid; gap: 10px; }
+.albums a { display: flex; justify-content: space-between; gap: 12px; background: var(--white); border-radius: 12px; padding: 14px 16px; text-decoration: none; }
+
+/* ---------- viewer ---------- */
+body.viewing { background: #0f1418; color: #f6f2ea; overflow: hidden; height: 100%; }
+.stage { position: fixed; inset: 0; background: #0f1418; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.slide.on { opacity: 1; }
+.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.slide.contain img, .slide.contain video { object-fit: contain; background: #0f1418; }
+.slide.on img { animation: drift 7s ease-out forwards; }
+@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(8,11,14,.75), transparent 42%), linear-gradient(to bottom, rgba(8,11,14,.45), transparent 18%); }
+.cap { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); padding: 0 max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
+.cap p { font: 700 clamp(22px, 6vw, 34px)/1.15 var(--sans); letter-spacing: -.02em; max-width: 26ch; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
+.bars { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 12px); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 4px; }
+.bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
+.bars i { display: block; height: 100%; width: 0; background: #fff; }
+.vtop { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 26px); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 600 13px var(--sans); }
+.vtop .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vbtn { border: 0; background: rgba(10,14,18,.55); color: #fff; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px; display: inline-grid; place-items: center; cursor: pointer; font: 600 13px var(--sans); text-decoration: none; }
+.tap { position: absolute; z-index: 3; top: 0; bottom: 0; }
+.tap.prev { left: 0; width: 33%; } .tap.next { right: 0; width: 67%; }
+.vcard { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: calc(env(safe-area-inset-top, 0px) + 40px) max(24px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom, 0px) + 44px) max(24px, env(safe-area-inset-left)); background: linear-gradient(to top, rgba(8,11,14,.92), rgba(8,11,14,.3) 60%, rgba(8,11,14,.1)); transition: opacity .5s; }
+.vcard.gone { opacity: 0; pointer-events: none; }
+.vcard .bg { position: absolute; inset: 0; z-index: -1; }
+.vcard .bg img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.vcard .stamp { align-self: flex-start; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 5px 12px; font: 700 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.vcard h1 { font-size: clamp(44px, 14vw, 96px); letter-spacing: -.045em; line-height: .95; }
+.vcard .intro { font-size: clamp(17px, 4.6vw, 22px); max-width: 30ch; }
+.vcard .meta { color: rgba(246,242,234,.72); font-size: 14px; }
+.vcard .btn { align-self: flex-start; background: #f6f2ea; color: #0f1418; border-color: #f6f2ea; }
+.vcard .sig { font-size: 12px; color: rgba(246,242,234,.6); }
+.empty-album { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px; padding: 24px; }
+@media (prefers-reduced-motion: reduce) { .slide.on img { animation: none; } .slide, .vcard { transition: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== config ===== */
+const SB_URL = "https://fliwoulbwqcnufdfgvcj.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZsaXdvdWxid3FjbnVmZGZndmNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwMDQwNDIsImV4cCI6MjEwNTU4MDA0Mn0.sTk_F4WrLukbyozCipYkaFuFjkcdru2M9BiYw-wD1Zo";
+const BUCKET = "st-media";
+const MAX_ITEMS = 60, MAX_VIDEO_MB = 50, PHOTO_SECONDS = 5;
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const base = () => location.origin + location.pathname;
+const albumUrl = slug => base() + "?a=" + slug;
+const editUrl = (slug, k) => base() + "?a=" + slug + "&k=" + k;
+const mediaUrl = path => SB_URL + "/storage/v1/object/public/" + BUCKET + "/" + path;
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+async function rpc(fn, args) {
+  const r = await fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || "Something went wrong (" + r.status + ")");
+  return j;
+}
+async function uploadFile(path, blob, type) {
+  const r = await fetch(SB_URL + "/storage/v1/object/" + BUCKET + "/" + path, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": type, "x-upsert": "false" }, body: blob });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || j.error || "Upload failed (" + r.status + ")"); }
+}
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("st-albums") || "{}") || {}; } catch (e) { return {}; } },
+  put(slug, token, title) { const s = this.get(); s[slug] = { token, title, at: Date.now() }; try { localStorage.setItem("st-albums", JSON.stringify(s)); } catch (e) {} }
+};
+async function copy(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg || "Copied"); }
+  catch (e) { prompt("Copy this link:", text); }
+}
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+/* shrink photos before upload: max 2000 px, JPEG */
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 2000, s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error("Could not read this photo")), "image/jpeg", 0.84);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("This photo format is not supported. Try JPG or PNG.")); };
+    img.src = url;
+  });
+}
+
+/* ===== router ===== */
+const q = new URLSearchParams(location.search);
+const slug = (q.get("a") || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const tokenParam = (q.get("k") || "").replace(/[^a-f0-9]/g, "");
+if (slug && tokenParam) editor(slug, tokenParam);
+else if (slug) viewer(slug);
+else home();
+
+/* ===== HOME: create an album ===== */
+function home() {
+  document.title = "Create an album · Souvenirtale";
+  const mine = Object.entries(store.get()).sort((a, b) => b[1].at - a[1].at);
+  app.innerHTML = `<div class="wrap stack">
+    <div class="top"><a class="brand" href="${base()}">Souvenir<i>tale</i></a><span class="pill">Beta</span></div>
+    <div class="stack" style="gap:12px"><h1>Create a memory album</h1>
+      <p class="muted">Add photos and short films from one trip. You get a link to write on your NFC sticker, and anyone who taps the souvenir sees the album.</p></div>
+    <form class="card" id="createForm">
+      <label>Album title <input type="text" id="cTitle" maxlength="120" placeholder="Lisbon" required></label>
+      <div class="grid2">
+        <label><span>Place <small>optional</small></span><input type="text" id="cPlace" maxlength="120" placeholder="Portugal"></label>
+        <label><span>When <small>optional</small></span><input type="text" id="cDate" maxlength="80" placeholder="May 2025"></label>
+      </div>
+      <label><span>A line for the cover <small>optional</small></span><textarea id="cIntro" maxlength="400" placeholder="Ten days of trams, tiles and pastéis de nata."></textarea></label>
+      <p class="err" id="cErr" hidden></p>
+      <button class="btn solid" id="cBtn" type="submit">Create album</button>
+    </form>
+    ${mine.length ? `<div class="stack" style="gap:12px"><h2>Your albums on this device</h2><div class="albums">${mine.map(([s, v]) => `<a href="${esc(editUrl(s, v.token))}"><span><b>${esc(v.title || "Untitled")}</b></span><span class="muted">Edit →</span></a>`).join("")}</div></div>` : ""}
+  </div>`;
+  $("#createForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = $("#cBtn"); btn.disabled = true; btn.textContent = "Creating…"; $("#cErr").hidden = true;
+    try {
+      const r = await rpc("st_create_album", { p_title: $("#cTitle").value.trim(), p_place: $("#cPlace").value.trim(), p_date: $("#cDate").value.trim(), p_intro: $("#cIntro").value.trim() });
+      store.put(r.slug, r.token, $("#cTitle").value.trim());
+      location.href = editUrl(r.slug, r.token);
+    } catch (err) {
+      $("#cErr").textContent = err.message; $("#cErr").hidden = false; btn.disabled = false; btn.textContent = "Create album";
+    }
+  });
+}
+
+/* ===== EDITOR ===== */
+async function editor(slug, token) {
+  document.title = "Edit album · Souvenirtale";
+  app.innerHTML = `<div class="wrap"><p class="muted">Loading your album…</p></div>`;
+  let ok = false, album = null;
+  try { ok = await rpc("st_check", { p_slug: slug, p_token: token }); album = await rpc("st_get_album", { p_slug: slug }); } catch (e) {}
+  if (!ok || !album) {
+    app.innerHTML = `<div class="wrap stack"><div class="top"><a class="brand" href="${base()}">Souvenir<i>tale</i></a></div><h1>This edit link does not work</h1><p class="muted">Check that you copied the whole private edit link, or create a new album.</p><a class="btn solid" href="${base()}">Create an album</a></div>`;
+    return;
+  }
+  store.put(slug, token, album.title);
+  const aLink = albumUrl(slug), eLink = editUrl(slug, token);
+  const canWriteNfc = "NDEFReader" in window;
+
+  app.innerHTML = `<div class="wrap stack">
+    <div class="top"><a class="brand" href="${base()}">Souvenir<i>tale</i></a><a class="btn small ghost" href="${esc(aLink)}" target="_blank" rel="noopener">Preview album ↗</a></div>
+    <div class="stack" style="gap:10px"><span class="muted">Editing</span><h1 id="hTitle">${esc(album.title || "Untitled album")}</h1></div>
+
+    <section class="card">
+      <h2>1. Photos and films</h2>
+      <p class="muted">Up to ${MAX_ITEMS} items. Photos are resized automatically. Films up to ${MAX_VIDEO_MB} MB each, short clips work best.</p>
+      <label class="drop" id="drop" for="file">
+        <b>Choose photos or films</b><span class="muted">or drag them here</span>
+        <input type="file" id="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
+      </label>
+      <div id="up" hidden class="stack" style="gap:8px"><span class="muted" id="upText"></span><div class="progress"><i id="upBar"></i></div></div>
+      <div class="media-grid" id="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Album details</h2>
+      <label>Title <input type="text" id="eTitle" maxlength="120" value="${esc(album.title)}"></label>
+      <div class="grid2">
+        <label>Place <input type="text" id="ePlace" maxlength="120" value="${esc(album.place)}"></label>
+        <label>When <input type="text" id="eDate" maxlength="80" value="${esc(album.date)}"></label>
+      </div>
+      <label>Cover line <textarea id="eIntro" maxlength="400">${esc(album.intro)}</textarea></label>
+      <label><span>Closing line <small>shown after the last photo</small></span><textarea id="eClosing" maxlength="400">${esc(album.closing)}</textarea></label>
+      <div class="row"><button class="btn solid" id="saveBtn" type="button">Save details</button></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Put it on your sticker</h2>
+      <p class="muted">This is the link for your NFC sticker. Anyone who taps the souvenir will see the album.</p>
+      <div class="link-box"><code>${esc(aLink)}</code><button class="btn small solid" id="copyA" type="button">Copy</button></div>
+      ${canWriteNfc ? `<button class="btn sea" id="nfcBtn" type="button">Write to sticker now</button><p class="muted" id="nfcMsg">Tap the button, then hold the sticker to the back of your phone.</p>` : ""}
+      <div class="tabs" role="tablist"><button class="on" data-tab="ios" type="button">iPhone</button><button data-tab="android" type="button">Android</button></div>
+      <ol class="steps" id="howIos">
+        <li>Install the free app <b>NFC Tools</b> from the App Store.</li>
+        <li>Copy the link above.</li>
+        <li>In NFC Tools tap <b>Write</b> → <b>Add a record</b> → <b>URL / URI</b>, paste the link and tap <b>OK</b>.</li>
+        <li>Tap <b>Write</b> and hold the sticker to the top of your iPhone, next to the camera.</li>
+        <li>When you see “Write complete”, stick it on the back of the souvenir, next to the magnet. The darker side faces the fridge.</li>
+      </ol>
+      <ol class="steps" id="howAndroid" hidden>
+        <li>Switch on <b>NFC</b> in your phone settings.</li>
+        <li>${canWriteNfc ? "Use the <b>Write to sticker now</b> button above, or install" : "Install"} the free app <b>NFC Tools</b> from Google Play.</li>
+        <li>In NFC Tools tap <b>Write</b> → <b>Add a record</b> → <b>URL / URI</b> and paste the link.</li>
+        <li>Tap <b>Write</b> and hold the sticker to the middle of the back of your phone.</li>
+        <li>Stick it on the back of the souvenir, next to the magnet. The darker side faces the fridge.</li>
+      </ol>
+      <p class="muted" style="font-size:14px">Tip: don't lock the sticker in NFC Tools. You can change the photos here anytime, the link stays the same.</p>
+    </section>
+
+    <section class="card white">
+      <h2>Your private edit link</h2>
+      <p class="muted">Keep this link to change the album later, from any device. Anyone who has it can edit, so don't share it.</p>
+      <div class="link-box"><code>${esc(eLink)}</code><button class="btn small" id="copyE" type="button">Copy</button></div>
+    </section>
+  </div>`;
+
+  let media = album.media || [];
+  const grid = $("#grid");
+  function renderGrid() {
+    grid.innerHTML = media.map((m, i) => `<div class="m" data-id="${m.id}">
+      <div class="thumb">${m.kind === "video" ? `<video src="${esc(mediaUrl(m.path))}#t=0.1" muted playsinline preload="metadata"></video><span class="kind">Film</span>` : `<img src="${esc(mediaUrl(m.path))}" alt="" loading="lazy">`}</div>
+      <div class="body"><input type="text" maxlength="200" placeholder="Caption" value="${esc(m.caption)}" data-cap="${i}">
+      <div class="tools"><button type="button" data-up="${i}" aria-label="Move earlier">←</button><button type="button" data-down="${i}" aria-label="Move later">→</button><button type="button" class="del" data-del="${i}">Delete</button></div></div></div>`).join("")
+      || `<p class="muted">No photos yet.</p>`;
+  }
+  renderGrid();
+
+  async function savePositions() {
+    for (let i = 0; i < media.length; i++) await rpc("st_update_media", { p_slug: slug, p_token: token, p_media: media[i].id, p_caption: media[i].caption, p_position: i });
+  }
+  grid.addEventListener("change", async e => {
+    const i = e.target.dataset.cap; if (i === undefined) return;
+    media[i].caption = e.target.value.trim();
+    try { await rpc("st_update_media", { p_slug: slug, p_token: token, p_media: media[i].id, p_caption: media[i].caption, p_position: +i }); toast("Caption saved"); }
+    catch (err) { toast(err.message); }
+  });
+  grid.addEventListener("click", async e => {
+    const up = e.target.dataset.up, down = e.target.dataset.down, del = e.target.dataset.del;
+    if (up !== undefined && +up > 0) { [media[+up - 1], media[+up]] = [media[+up], media[+up - 1]]; renderGrid(); await savePositions().catch(err => toast(err.message)); }
+    if (down !== undefined && +down < media.length - 1) { [media[+down + 1], media[+down]] = [media[+down], media[+down + 1]]; renderGrid(); await savePositions().catch(err => toast(err.message)); }
+    if (del !== undefined) {
+      const b = e.target;
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Sure?"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "Delete"; }, 2500); return; }
+      try { await rpc("st_delete_media", { p_slug: slug, p_token: token, p_media: media[+del].id }); media.splice(+del, 1); renderGrid(); toast("Deleted"); }
+      catch (err) { toast(err.message); }
+    }
+  });
+
+  async function addFiles(files) {
+    files = [...files];
+    const room = MAX_ITEMS - media.length;
+    if (room <= 0) { toast("This album is full"); return; }
+    if (files.length > room) { toast("Only the first " + room + " files fit in this album"); files = files.slice(0, room); }
+    $("#up").hidden = false;
+    let done = 0, failed = 0;
+    for (const f of files) {
+      $("#upText").textContent = `Uploading ${done + 1} of ${files.length}…`;
+      try {
+        const isVideo = f.type.startsWith("video/");
+        let blob = f, type = f.type, ext;
+        if (isVideo) {
+          if (f.size > MAX_VIDEO_MB * 1024 * 1024) throw new Error(f.name + " is larger than " + MAX_VIDEO_MB + " MB");
+          ext = f.type === "video/quicktime" ? "mov" : f.type === "video/webm" ? "webm" : "mp4";
+          type = f.type || "video/mp4";
+        } else {
+          blob = await compressImage(f); type = "image/jpeg"; ext = "jpg";
+        }
+        const path = slug + "/" + rid() + "." + ext;
+        await uploadFile(path, blob, type);
+        const id = await rpc("st_add_media", { p_slug: slug, p_token: token, p_path: path, p_kind: isVideo ? "video" : "image", p_caption: "" });
+        media.push({ id, path, kind: isVideo ? "video" : "image", caption: "" });
+        renderGrid();
+      } catch (err) { failed++; toast(err.message); }
+      done++; $("#upBar").style.width = (done / files.length * 100) + "%";
+    }
+    $("#upText").textContent = failed ? `${done - failed} uploaded, ${failed} failed.` : `All ${done} uploaded.`;
+    setTimeout(() => { $("#up").hidden = true; $("#upBar").style.width = "0"; }, 2500);
+  }
+  $("#file").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  const drop = $("#drop");
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+  $("#saveBtn").addEventListener("click", async () => {
+    try {
+      await rpc("st_update_album", { p_slug: slug, p_token: token, p_title: $("#eTitle").value.trim(), p_place: $("#ePlace").value.trim(), p_date: $("#eDate").value.trim(), p_intro: $("#eIntro").value.trim(), p_closing: $("#eClosing").value.trim() });
+      $("#hTitle").textContent = $("#eTitle").value.trim() || "Untitled album"; store.put(slug, token, $("#eTitle").value.trim()); toast("Details saved");
+    } catch (err) { toast(err.message); }
+  });
+  $("#copyA").addEventListener("click", () => copy(aLink, "Sticker link copied"));
+  $("#copyE").addEventListener("click", () => copy(eLink, "Edit link copied. Keep it safe."));
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    $("#howIos").hidden = b.dataset.tab !== "ios"; $("#howAndroid").hidden = b.dataset.tab !== "android";
+  }));
+  if (/android/i.test(navigator.userAgent)) document.querySelector('.tabs [data-tab="android"]').click();
+  if (canWriteNfc) $("#nfcBtn").addEventListener("click", async () => {
+    const msg = $("#nfcMsg");
+    try { msg.textContent = "Hold the sticker to the back of your phone…"; await new NDEFReader().write({ records: [{ recordType: "url", data: aLink }] }); msg.textContent = "Done. The sticker now opens this album."; toast("Sticker written"); }
+    catch (err) { msg.textContent = "Could not write: " + err.message; }
+  });
+}
+
+/* ===== VIEWER: full-screen slideshow ===== */
+async function viewer(slug) {
+  document.body.classList.add("viewing");
+  app.innerHTML = `<div class="stage"><div class="empty-album"><p>Opening the memory…</p></div></div>`;
+  let album;
+  try { album = await rpc("st_get_album", { p_slug: slug }); } catch (e) {}
+  const mine = store.get()[slug];
+  if (!album) { app.innerHTML = `<div class="stage"><div class="empty-album"><h1>Album not found</h1><p style="opacity:.7">This sticker is not linked to an album yet.</p></div></div>`; return; }
+  document.title = (album.title || "Memory") + " · Souvenirtale";
+  const items = album.media || [];
+  const editBtn = mine ? `<a class="vbtn" href="${esc(editUrl(slug, mine.token))}">Edit</a>` : "";
+  if (!items.length) {
+    app.innerHTML = `<div class="stage"><div class="empty-album"><h1>${esc(album.title || "Your album")}</h1><p style="opacity:.7">No photos yet.</p>${mine ? `<a class="btn" style="background:#f6f2ea;color:#0f1418" href="${esc(editUrl(slug, mine.token))}">Add photos</a>` : ""}</div></div>`;
+    return;
+  }
+  const first = items.find(m => m.kind === "image") || items[0];
+  const sub = [album.place, album.date].filter(Boolean).join(" · ");
+  app.innerHTML = `<div class="stage" id="stage">
+    <div id="slides">${items.map(m => `<div class="slide${m.kind === "video" ? " vid" : ""}">${m.kind === "video"
+      ? `<video src="${esc(mediaUrl(m.path))}" playsinline preload="metadata"></video>`
+      : `<img src="${esc(mediaUrl(m.path))}" alt="${esc(m.caption)}">`}${m.caption ? `<div class="cap"><p>${esc(m.caption)}</p></div>` : ""}</div>`).join("")}</div>
+    <div class="bars" id="bars">${items.map(() => "<span><i></i></span>").join("")}</div>
+    <div class="vtop"><span class="t">${esc(album.title)}</span><span class="row" style="gap:8px">${editBtn}<button class="vbtn" id="pauseBtn" aria-label="Pause">❚❚</button></span></div>
+    <div class="tap prev" id="tapPrev"></div><div class="tap next" id="tapNext"></div>
+    <section class="vcard" id="cover">
+      <div class="bg">${first.kind === "image" ? `<img src="${esc(mediaUrl(first.path))}" alt="">` : `<video src="${esc(mediaUrl(first.path))}#t=0.5" muted playsinline preload="metadata"></video>`}</div>
+      ${album.place ? `<span class="stamp">${esc(album.place)}</span>` : ""}
+      <h1>${esc(album.title || "A memory")}</h1>
+      ${album.intro ? `<p class="intro">${esc(album.intro)}</p>` : ""}
+      <p class="meta">${esc([album.date, items.length + (items.length === 1 ? " memory" : " memories")].filter(Boolean).join(" · "))}</p>
+      <button class="btn" id="startBtn" type="button">▶ Play</button>
+    </section>
+    <section class="vcard gone" id="end">
+      <div class="bg">${first.kind === "image" ? `<img src="${esc(mediaUrl(first.path))}" alt="">` : ""}</div>
+      <span class="stamp">The end</span>
+      ${album.closing ? `<p class="intro">${esc(album.closing)}</p>` : `<p class="intro">${esc(album.title)}</p>`}
+      ${sub ? `<p class="meta">${esc(sub)}</p>` : ""}
+      <button class="btn" id="againBtn" type="button">Watch again</button>
+      <p class="sig">Made with Souvenirtale</p>
+    </section>
+  </div>`;
+
+  const slides = [...document.querySelectorAll(".slide")], bars = [...document.querySelectorAll(".bars i")];
+  let i = 0, t0 = 0, elapsed = 0, paused = false, playing = false, raf = 0;
+  const vidOf = n => slides[n].querySelector("video");
+  function dur(n) { const v = vidOf(n); return v && isFinite(v.duration) && v.duration > 0 ? v.duration * 1000 : PHOTO_SECONDS * 1000; }
+  function show(n) {
+    slides.forEach((el, k) => { el.classList.toggle("on", k === n); const v = vidOf(k); if (v && k !== n) { v.pause(); } });
+    i = n; elapsed = 0; t0 = performance.now();
+    bars.forEach((b, k) => b.style.width = k < n ? "100%" : "0%");
+    const v = vidOf(n);
+    if (v) { v.currentTime = 0; v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+    const im = slides[n].querySelector("img"); if (im) { im.style.animation = "none"; im.offsetWidth; im.style.animation = ""; }
+  }
+  function tick(now) {
+    if (!playing) return;
+    if (!paused) {
+      const v = vidOf(i);
+      const p = v && isFinite(v.duration) && v.duration > 0 ? v.currentTime / v.duration : Math.min(1, (elapsed + now - t0) / dur(i));
+      bars[i].style.width = Math.min(100, p * 100) + "%";
+      if (v ? v.ended : p >= 1) next();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function next() { if (i < slides.length - 1) show(i + 1); else finish(); }
+  function prev() { show(Math.max(0, i - 1)); }
+  function start() { $("#cover").classList.add("gone"); $("#end").classList.add("gone"); playing = true; setPaused(false); show(0); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+  function finish() { playing = false; const v = vidOf(i); if (v) v.pause(); bars.forEach(b => b.style.width = "100%"); $("#end").classList.remove("gone"); }
+  function setPaused(v) {
+    const now = performance.now();
+    if (v && !paused) elapsed += now - t0;
+    if (!v && paused) t0 = now;
+    paused = v;
+    const vid = vidOf(i); if (vid && playing) { v ? vid.pause() : vid.play().catch(() => {}); }
+    $("#pauseBtn").textContent = v ? "▶" : "❚❚"; $("#pauseBtn").setAttribute("aria-label", v ? "Play" : "Pause");
+  }
+  $("#startBtn").onclick = start; $("#againBtn").onclick = start;
+  $("#pauseBtn").onclick = e => { e.stopPropagation(); setPaused(!paused); };
+  let hold = 0, held = false;
+  [["#tapPrev", prev], ["#tapNext", next]].forEach(([sel, fn]) => {
+    const el = $(sel);
+    el.addEventListener("pointerdown", () => { held = false; hold = setTimeout(() => { held = true; setPaused(true); }, 250); });
+    el.addEventListener("pointerup", () => { clearTimeout(hold); if (!playing) return; if (held) setPaused(false); else { setPaused(false); fn(); } });
+    el.addEventListener("pointerleave", () => { clearTimeout(hold); if (held) { held = false; setPaused(false); } });
+  });
+  document.addEventListener("keydown", e => { if (!playing) return; if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft") prev(); else if (e.key === " ") { e.preventDefault(); setPaused(!paused); } });
+}
+</script>
+</body>
+</html>
